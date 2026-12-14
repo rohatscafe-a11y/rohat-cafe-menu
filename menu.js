@@ -23,7 +23,7 @@ window.EXTRAS = {
     { id: "almond", label: "Almond milk", price: 0.50 },
     { id: "soya",   label: "Soya milk",   price: 0.50 }
   ],
-  syrup: { label: "Flavoured syrup", price: 0.50 }
+  syrup: { label: "Flavoured syrup", price: 0.50, flavours: ["Vanilla", "Hazelnut", "Caramel", "Chai"] }
 };
 
 /*
@@ -94,7 +94,7 @@ window.MENU = [
     title: "Cold Drinks",
     kicker: "Chilled",
     items: [
-      { id: "fizzy", name: "Fizzy Drinks", icon: "can", prices: { one: 2.50 },
+      { id: "fizzy", name: "Fizzy Drinks", icon: "can", prices: { one: 2.75 },
         desc: "Ask our team for today's chilled selection." },
       { id: "water", name: "Still or Sparkling Water", icon: "bottle", prices: { one: 2.50 },
         desc: "Still or sparkling, nicely chilled." },
