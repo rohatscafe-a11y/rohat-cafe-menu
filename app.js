@@ -63,9 +63,9 @@
   function itemHTML(it) {
     const p = priceOf(it);
     return `
-    <li class="item" data-id="${it.id}">
+    <li class="item${it.section === "breakfast" ? " open" : ""}" data-id="${it.id}">
       <div class="item-row">
-        <button class="item-main" type="button" aria-expanded="false">
+        <button class="item-main" type="button" aria-expanded="${it.section === "breakfast"}">
           ${icon(it.icon)}
           <span class="item-name"><strong>${esc(it.name)}</strong>${it.note ? `<small>${esc(it.note)}</small>` : ""}${it.special ? `<small class="star" title="House speciality">✦</small>` : ""}</span>
           <span class="leader" aria-hidden="true"></span>
@@ -89,9 +89,9 @@
       right = `<span class="size-note">${esc(sec.sizeLabel)}</span>`;
     }
     return `
-    <section class="section reveal" id="${sec.id}" data-title="${esc(sec.title)}">
+    <section class="section reveal${sec.id === "breakfast" ? " wide" : ""}" id="${sec.id}" data-title="${esc(sec.title)}">
       <div class="section-head">
-        <div><p class="kicker">${esc(sec.kicker || "")}</p><h2>${esc(sec.title)}</h2></div>
+        <div>${sec.kicker ? `<p class="kicker">${esc(sec.kicker)}</p>` : ""}<h2>${esc(sec.title)}</h2></div>
         ${right}
       </div>
       <ul class="items">${sec.items.map(itemHTML).join("")}</ul>
@@ -140,17 +140,18 @@
   function pastryHTML() {
     return `
     <section class="section wide reveal" id="pastries" data-title="Pastries">
-      <div class="section-head"><div><p class="kicker">From the counter</p><h2>Breakfast &amp; Pastries</h2></div></div>
+      <div class="section-head"><div><p class="kicker">From the counter</p><h2>Pastries</h2></div></div>
       <div class="pastry">
         ${icon("croissant")}
-        <p><strong>Freshly baked, every day</strong>Have a look in our cabinet or ask our team what's in today. Our full food menu is coming soon.</p>
+        <p><strong>Freshly baked, every day</strong>Have a look in our cabinet or ask our team what's in today.</p>
       </div>
     </section>`;
   }
 
   const main = $("#menu");
   const [hot, single, iced, cold] = MENU;
-  main.innerHTML = sectionHTML(hot) + sectionHTML(single) + specialHTML() + sectionHTML(iced) + sectionHTML(cold) + extrasHTML() + pastryHTML();
+  const breakfast = MENU.find(sec => sec.id === "breakfast");
+  main.innerHTML = (breakfast ? sectionHTML(breakfast) : "") + sectionHTML(hot) + sectionHTML(single) + specialHTML() + sectionHTML(iced) + sectionHTML(cold) + extrasHTML() + pastryHTML();
 
   /* chips */
   const chipTargets = $$(".section", main).map(s => ({ id: s.id, title: s.dataset.title }));
