@@ -46,7 +46,7 @@ window.MENU = [
         desc: "Espresso lengthened with hot water. Clean, bold and smooth." },
       { id: "cappuccino", name: "Cappuccino", icon: "cup", prices: { s: 4.20, r: 4.75 }, milk: true, syrup: true, large: true,
         desc: "Espresso with steamed milk under a deep cap of velvety foam." },
-      { id: "latte", name: "Latte", icon: "mug", prices: { s: 4.20, r: 5.00 }, milk: true, syrup: true, large: true,
+      { id: "latte", name: "Latte", icon: "mug", prices: { s: 4.20, r: 4.75 }, milk: true, syrup: true, large: true,
         desc: "Espresso with silky steamed milk and a light layer of foam." },
       { id: "mocha", name: "Mocha", icon: "mug", prices: { s: 4.80, r: 5.15 }, milk: true, syrup: true, large: true,
         desc: "Espresso, rich chocolate and steamed milk. The best of both." },
