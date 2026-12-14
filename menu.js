@@ -17,14 +17,13 @@ window.CAFE = {
 
 /* Option prices (from the printed drinks menu "Extras") */
 window.EXTRAS = {
-  large:  { label: "Make it large", price: 0.30 },
   milks: [
     { id: "dairy",  label: "Whole milk",  price: 0 },
-    { id: "oat",    label: "Oat milk",    price: 0.50 },
-    { id: "almond", label: "Almond milk", price: 0.50 },
-    { id: "soya",   label: "Soya milk",   price: 0.50 }
+    { id: "oat",    label: "Oat milk",    price: 0.60 },
+    { id: "almond", label: "Almond milk", price: 0.60 },
+    { id: "soya",   label: "Soya milk",   price: 0.60 }
   ],
-  syrup: { label: "Flavoured syrup", price: 0.50 }
+  syrup: { label: "Flavoured syrup", price: 0.60, flavours: ["Vanilla", "Hazelnut", "Caramel", "Chai"] }
 };
 
 /*
@@ -33,7 +32,6 @@ window.EXTRAS = {
   - icon: cup | mug | espresso | tulip | cezve | iced | can | bottle | juice | teacup
   - milk: true  -> offers milk choice
   - syrup: true -> offers flavoured syrup
-  - large: true -> offers "Make it large"
 */
 window.MENU = [
   {
@@ -42,17 +40,17 @@ window.MENU = [
     kicker: "Freshly pulled",
     sizeLabel: "Regular · 12 oz",
     items: [
-      { id: "americano", name: "Americano", icon: "mug", prices: { one: 3.90 }, syrup: true, large: true,
+      { id: "americano", name: "Americano", icon: "mug", prices: { one: 3.90 }, syrup: true,
         desc: "Espresso lengthened with hot water. Clean, bold and smooth." },
-      { id: "cappuccino", name: "Cappuccino", icon: "cup", prices: { one: 4.50 }, milk: true, syrup: true, large: true,
+      { id: "cappuccino", name: "Cappuccino", icon: "cup", prices: { one: 4.50 }, milk: true, syrup: true,
         desc: "Espresso with steamed milk under a deep cap of velvety foam." },
-      { id: "latte", name: "Latte", icon: "mug", prices: { one: 4.50 }, milk: true, syrup: true, large: true,
+      { id: "latte", name: "Latte", icon: "mug", prices: { one: 4.50 }, milk: true, syrup: true,
         desc: "Espresso with silky steamed milk and a light layer of foam." },
-      { id: "mocha", name: "Mocha", icon: "mug", prices: { one: 5.10 }, milk: true, syrup: true, large: true,
+      { id: "mocha", name: "Mocha", icon: "mug", prices: { one: 5.10 }, milk: true, syrup: true,
         desc: "Espresso, rich chocolate and steamed milk. The best of both." },
-      { id: "hotchoc", name: "Hot Chocolate", icon: "mug", prices: { one: 4.90 }, milk: true, syrup: true, large: true,
+      { id: "hotchoc", name: "Hot Chocolate", icon: "mug", prices: { one: 4.90 }, milk: true, syrup: true,
         desc: "Creamy, rich and comforting. Made for an Irish winter's day." },
-      { id: "chailatte", name: "Chai Latte", icon: "mug", prices: { one: 4.75 }, milk: true, large: true,
+      { id: "chailatte", name: "Chai Latte", icon: "mug", prices: { one: 4.75 }, milk: true,
         desc: "Spiced chai with steamed milk." }
     ]
   },
@@ -81,13 +79,13 @@ window.MENU = [
     kicker: "Over ice",
     sizeLabel: "Regular · 12 oz",
     items: [
-      { id: "icedamericano", name: "Iced Americano", icon: "iced", prices: { one: 3.90 }, syrup: true, large: true,
+      { id: "icedamericano", name: "Iced Americano", icon: "iced", prices: { one: 3.90 }, syrup: true,
         desc: "Espresso and cold water poured over ice. Crisp and refreshing." },
-      { id: "icedlatte", name: "Iced Latte", icon: "iced", prices: { one: 4.50 }, milk: true, syrup: true, large: true,
+      { id: "icedlatte", name: "Iced Latte", icon: "iced", prices: { one: 4.50 }, milk: true, syrup: true,
         desc: "Espresso and cold milk over ice. Smooth and easy." },
-      { id: "icedmocha", name: "Iced Mocha", icon: "iced", prices: { one: 5.10 }, milk: true, syrup: true, large: true,
+      { id: "icedmocha", name: "Iced Mocha", icon: "iced", prices: { one: 5.10 }, milk: true, syrup: true,
         desc: "Espresso, chocolate and cold milk over ice." },
-      { id: "icedchailatte", name: "Iced Chai Latte", icon: "iced", prices: { one: 4.75 }, milk: true, large: true,
+      { id: "icedchailatte", name: "Iced Chai Latte", icon: "iced", prices: { one: 4.75 }, milk: true,
         desc: "Spiced chai with cold milk, served over ice." }
     ]
   },
@@ -96,7 +94,7 @@ window.MENU = [
     title: "Cold Drinks",
     kicker: "Chilled",
     items: [
-      { id: "fizzy", name: "Fizzy Drinks", icon: "can", prices: { one: 2.50 },
+      { id: "fizzy", name: "Fizzy Drinks", icon: "can", prices: { one: 2.75 },
         desc: "Ask our team for today's chilled selection." },
       { id: "water", name: "Still or Sparkling Water", icon: "bottle", prices: { one: 2.50 },
         desc: "Still or sparkling, nicely chilled." },

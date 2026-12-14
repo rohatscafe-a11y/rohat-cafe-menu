@@ -145,6 +145,7 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .ex{display:grid;grid-template-columns:1fr;gap:2px 24px;margin-top:4px}
 .ex div{white-space:nowrap;display:flex;justify-content:space-between;align-items:baseline;font-size:22px;padding:7px 0;border-bottom:1px solid rgba(29,22,16,.06)}
 .ex b{font-weight:500;color:var(--gold-text)}
+.ex .flavours{display:block;white-space:normal;font:400 15px/1.15 var(--sans);color:var(--muted);margin-top:2px}
 
 /* ticker */
 .foot{position:absolute;z-index:3;left:0;right:0;bottom:0;height:70px;background:var(--ceiling);display:flex;align-items:center;overflow:hidden;color:#d8cab4;font-size:22px}
@@ -204,6 +205,7 @@ html.undark .stage img{filter:invert(1) hue-rotate(180deg)}
 .portrait .ex{grid-template-columns:1fr;gap:0}
 .portrait .ex div{font-size:30px;font-family:var(--serif);font-weight:700;padding:6px 0;line-height:1.1}
 .portrait .ex b{font-family:var(--sans);font-size:32px;font-weight:600}
+.portrait .ex .flavours{font-size:19px}
 .portrait .foot{font-size:28px}
 .portrait .foot .tag{padding-left:56px}
 </style>
@@ -300,7 +302,7 @@ html.undark .stage img{filter:invert(1) hue-rotate(180deg)}
   const X = window.EXTRAS;
   $("#extras").innerHTML = `<div class="ch"><h2>Extras</h2></div><div class="ex">
     <div><span>Oat milk</span><b>+${eur(X.milks[1].price)}</b></div>
-    <div><span>Almond / soya</span><b>+${eur(X.milks[2].price)}</b></div><div><span>${esc(X.syrup.label)}</span><b>+${eur(X.syrup.price)}</b></div></div>`;
+    <div><span>Almond / soya</span><b>+${eur(X.milks[2].price)}</b></div><div><span>${esc(X.syrup.label)}<small class="flavours">${esc(X.syrup.flavours.join(" · "))}</small></span><b>+${eur(X.syrup.price)}</b></div></div>`;
 
   /* row highlight walks through the board */
   const rows = [...document.querySelectorAll(".rows li")];
