@@ -105,6 +105,7 @@ window.MENU = [
   {
     "id": "breakfast",
     "title": "Breakfast Menu",
+    "coffeeSupplement": 3.00,
     "items": [
       {
         "id": "irishbreakfast",
