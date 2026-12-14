@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rohat's Cafe · Breakfast TV Menu</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="only light">
+<link rel="icon" type="image/svg+xml" href="../assets/badge.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:only light;--paper:#fffbf6;--ink:#1d1610;--muted:#5e4f45;--gold:#d9ae5b;--gold-text:#8a6223;--dark:#121110;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--dark);cursor:none}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(var(--s,1));display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(150deg,#f7efe9,#ead8cf)}
+.stage.portrait{width:1080px;height:1920px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:26px 60px;background:var(--dark);color:#fff;border-bottom:5px solid var(--gold);flex:none}
+.brand{display:flex;align-items:center;gap:20px}
+.badge{width:108px;height:108px;border-radius:50%;background:var(--paper)}
+.brand-name{font-family:var(--serif);font-size:46px;font-weight:700;line-height:1;color:#f0cd84}
+.brand-note{font-size:22px;color:#d9c6b3;letter-spacing:.08em;margin-top:8px}
+.qr{display:flex;align-items:center;gap:16px;text-align:right;font-size:22px;line-height:1.3;color:#fff}
+.qr img{width:98px;height:98px;background:#fff;border:5px solid #fff;border-radius:10px}
+.intro{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin:26px 60px 22px;flex:none}
+h1{font-family:var(--serif);font-size:78px;line-height:1;margin:0;color:var(--ink);font-weight:700}
+.tea{font-size:28px;color:var(--gold-text);font-weight:600;white-space:nowrap}
+.menu{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:22px;margin:0 60px 28px}
+.dish{background:var(--paper);border:1px solid #ded0c3;border-top:3px solid var(--gold);border-radius:18px;padding:20px 25px;box-shadow:0 8px 26px rgba(60,40,25,.08);min-width:0}
+.dish-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid #e4d5c4;padding-bottom:12px;margin-bottom:13px}
+h2{font-family:var(--serif);font-size:36px;line-height:1.02;margin:0;min-width:0;font-weight:700}
+.price{color:var(--gold-text);font-size:38px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
+.description{font-size:24px;line-height:1.28;color:var(--muted);margin:0}
+.foot{flex:none;background:var(--dark);border-top:3px solid var(--gold);padding:21px 60px;text-align:center;color:#f1e5d4;font-size:25px}
+.portrait .head{padding:32px 48px}.portrait .badge{width:118px;height:118px}
+.portrait .brand-name{font-size:54px}.portrait .brand-note{font-size:24px}
+.portrait .qr img{width:112px;height:112px}
+.portrait .intro{margin:36px 48px 30px;display:block;text-align:center}
+.portrait h1{font-size:92px}.portrait .tea{display:block;margin-top:14px;font-size:31px;white-space:normal}
+.portrait .menu{grid-template-columns:1fr;grid-template-rows:repeat(5,minmax(0,1fr));gap:18px;margin:0 48px 28px}
+.portrait .dish{padding:20px 32px}
+.portrait h2{font-size:55px}.portrait .price{font-size:49px}
+.portrait .description{font-size:30px;line-height:1.28}
+.portrait .foot{font-size:28px;padding:22px 48px}
+html.undark .stage{filter:invert(1) hue-rotate(180deg)}
+html.undark .stage img{filter:invert(1) hue-rotate(180deg)}
+.offline{position:absolute;top:12px;right:12px;width:10px;height:10px;border-radius:50%;background:#c0392b;display:none}
+.offline.on{display:block}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<header class="head">
+  <div class="brand">
+    <img class="badge" src="../assets/badge.svg" alt="">
+    <div><div class="brand-name">Rohat's Cafe</div><div class="brand-note">Breakfast · Coffee · Pastries</div></div>
+  </div>
+  <div class="qr"><span>Full menu<br>on your phone</span><img src="qr.png" alt="QR code to Rohat's Cafe menu"></div>
+</header>
+<div class="intro"><h1 id="title">Breakfast Menu</h1><span class="tea">All breakfasts include a cup of tea</span></div>
+<main class="menu" id="menu" aria-label="Breakfast menu"></main>
+<footer class="foot">Please tell a member of our team about any allergies before ordering.</footer>
+<span class="offline" id="offline" aria-label="Offline"></span>
+</div>
+<script src="../menu.js"></script>
+<script>
+{
+  const $=s=>document.querySelector(s);
+  const enc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const q=location.search;
+  if(/undark/.test(q))document.documentElement.classList.add("undark");
+  const rot=(q.match(/rotate=(90|270)/)||[])[1]|0;
+  const wantPortrait=()=>!!rot||(/portrait/.test(q)?true:/landscape/.test(q)?false:innerHeight>innerWidth);
+  const p=wantPortrait(),w=p?1080:1920,h=p?1920:1080;
+  $("#stage").classList.toggle("portrait",p);
+  if(rot)document.documentElement.style.setProperty("--rot",(rot===270?-90:90)+"deg");
+  const fit=()=>{if(wantPortrait()!==p)return location.reload();document.documentElement.style.setProperty("--s",rot?Math.min(innerWidth/h,innerHeight/w):Math.min(innerWidth/w,innerHeight/h));};
+  addEventListener("resize",fit);fit();
+  const breakfast=(window.MENU||[]).find(s=>s.id==="breakfast");
+  if(breakfast){
+    $("#title").textContent=breakfast.title;
+    $("#menu").innerHTML=breakfast.items.map(it=>'<article class="dish"><div class="dish-head"><h2>'+enc(it.name)+'</h2><span class="price">€'+it.prices.one.toFixed(2)+'</span></div><p class="description">'+enc(it.desc.replace(/ Includes a cup of tea\.$/,""))+'</p></article>').join("");
+  }else{$("#menu").textContent="Breakfast menu is temporarily unavailable. Please ask our team.";}
+  const full=()=>{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().catch(()=>{});};
+  addEventListener("click",full);addEventListener("keydown",e=>{if(e.key==="Enter")full();});
+  const wake=async()=>{try{if("wakeLock" in navigator&&document.visibilityState==="visible")await navigator.wakeLock.request("screen");}catch(_){}};
+  document.addEventListener("visibilitychange",wake);wake();
+  setInterval(async()=>{try{const res=await fetch(location.href,{cache:"no-store"});if(res.ok)location.reload();}catch(_){}},30*60*1000);
+  const net=()=>$("#offline").classList.toggle("on",!navigator.onLine);
+  addEventListener("online",net);addEventListener("offline",net);net();
+}
+</script>
+</body>
+</html>

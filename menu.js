@@ -101,5 +101,56 @@ window.MENU = [
       { id: "oj", name: "Orange Juice", icon: "juice", prices: { one: 3.50 },
         desc: "Chilled orange juice." }
     ]
+  },
+  {
+    "id": "breakfast",
+    "title": "Breakfast Menu",
+    "items": [
+      {
+        "id": "irishbreakfast",
+        "name": "Irish Breakfast",
+        "icon": "croissant",
+        "prices": {
+          "one": 14.95
+        },
+        "desc": "Two Irish sausages, two rashers, black and white pudding, two fried eggs, two hash browns, mushrooms, grilled tomato and baked beans. Served with bread and butter. Includes a cup of tea."
+      },
+      {
+        "id": "turkishbreakfast",
+        "name": "Turkish Breakfast",
+        "icon": "croissant",
+        "prices": {
+          "one": 14.95
+        },
+        "desc": "Two eggs (scrambled or fried), a potato hash brown, tomato, cucumber, Turkish sucuk (spicy beef sausage), black olives, crispy diced potatoes, feta and Cheddar cheese, butter and jam. Served with toast. Includes a cup of tea."
+      },
+      {
+        "id": "omelette",
+        "name": "Omelette with Toast",
+        "icon": "croissant",
+        "prices": {
+          "one": 10.95
+        },
+        "desc": "Four-egg cheese omelette, made with butter, salt and pepper. Served with toast. Includes a cup of tea."
+      },
+      {
+        "id": "vegetarianbreakfast",
+        "name": "Vegetarian Breakfast",
+        "icon": "croissant",
+        "prices": {
+          "one": 10.95
+        },
+        "desc": "Two eggs, two hash browns, tomato, mushrooms, baked beans and butter. Served with toast. Includes a cup of tea."
+      },
+      {
+        "id": "menemen",
+        "name": "Turkish Menemen",
+        "icon": "croissant",
+        "prices": {
+          "one": 14.95
+        },
+        "desc": "Two eggs cooked with chopped tomatoes and peppers, served with yoghurt and toast. Optional beef chorizo – ask our team for details. Includes a cup of tea."
+      }
+    ]
   }
 ];
