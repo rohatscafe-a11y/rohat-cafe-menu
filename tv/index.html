@@ -177,12 +177,16 @@ html.undark .stage img{filter:invert(1) hue-rotate(180deg)}
 .portrait .qr img{width:112px;height:112px}
 .portrait .cols{top:306px;left:48px;right:48px;bottom:92px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   grid-template-areas:"spot spot" "hot hot" "single iced" "single extras" "cold cold";
-  grid-template-rows:214px minmax(0,1.25fr) minmax(0,.95fr) minmax(0,.83fr) minmax(0,.78fr);gap:12px 20px;align-content:stretch}
+  grid-template-rows:214px minmax(0,1.50fr) minmax(0,.95fr) minmax(0,.72fr) minmax(0,.78fr);gap:12px 20px;align-content:stretch}
 .portrait .col{display:contents}
 .portrait #spot{grid-area:spot}.portrait #hot{grid-area:hot}.portrait #single{grid-area:single}
 .portrait #iced{grid-area:iced}.portrait #cold{grid-area:cold}.portrait #extras{grid-area:extras}
 /* sized for an upright 43" screen (≈53 × 95 cm) read from the counter: names ≈2 cm tall, prices bold */
 .portrait .card{padding:12px 24px 8px;min-height:0;min-width:0;overflow:hidden}
+.portrait #hot{display:flex;flex-direction:column}
+.portrait #hot .rows{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;min-height:0}
+.portrait #hot .rows li{padding:2px 0;line-height:1.1}
+.portrait #hot .rows .p{line-height:1.12}
 .portrait #single{display:flex;flex-direction:column}
 .portrait #single .rows{display:flex;flex-direction:column;justify-content:space-around;flex:1;min-height:0}
 .portrait .ch{padding-bottom:8px}
