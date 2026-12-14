@@ -40,17 +40,17 @@ window.MENU = [
     id: "hot",
     title: "Hot Drinks",
     kicker: "Freshly pulled",
-    sizes: { s: "Small · 8 oz", r: "Regular · 12 oz" },
+    sizeLabel: "Regular · 12 oz",
     items: [
-      { id: "americano", name: "Americano", icon: "mug", prices: { s: 3.60, r: 3.90 }, syrup: true, large: true,
+      { id: "americano", name: "Americano", icon: "mug", prices: { one: 3.90 }, syrup: true, large: true,
         desc: "Espresso lengthened with hot water. Clean, bold and smooth." },
-      { id: "cappuccino", name: "Cappuccino", icon: "cup", prices: { s: 4.20, r: 4.75 }, milk: true, syrup: true, large: true,
+      { id: "cappuccino", name: "Cappuccino", icon: "cup", prices: { one: 4.75 }, milk: true, syrup: true, large: true,
         desc: "Espresso with steamed milk under a deep cap of velvety foam." },
-      { id: "latte", name: "Latte", icon: "mug", prices: { s: 4.20, r: 4.75 }, milk: true, syrup: true, large: true,
+      { id: "latte", name: "Latte", icon: "mug", prices: { one: 4.75 }, milk: true, syrup: true, large: true,
         desc: "Espresso with silky steamed milk and a light layer of foam." },
-      { id: "mocha", name: "Mocha", icon: "mug", prices: { s: 4.80, r: 5.15 }, milk: true, syrup: true, large: true,
+      { id: "mocha", name: "Mocha", icon: "mug", prices: { one: 5.15 }, milk: true, syrup: true, large: true,
         desc: "Espresso, rich chocolate and steamed milk. The best of both." },
-      { id: "hotchoc", name: "Hot Chocolate", icon: "mug", prices: { s: 4.70, r: 5.10 }, milk: true, syrup: true, large: true,
+      { id: "hotchoc", name: "Hot Chocolate", icon: "mug", prices: { one: 5.10 }, milk: true, syrup: true, large: true,
         desc: "Creamy, rich and comforting. Made for an Irish winter's day." }
     ]
   },
