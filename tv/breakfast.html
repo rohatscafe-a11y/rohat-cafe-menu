@@ -82,7 +82,7 @@ html.undark .stage img{filter:invert(1) hue-rotate(180deg)}
   const breakfast=(window.MENU||[]).find(s=>s.id==="breakfast");
   if(breakfast){
     $("#title").textContent=breakfast.title;
-    $("#coffeeExtra").textContent=breakfast.coffeeSupplement == null ? "" : "Any coffee +€"+breakfast.coffeeSupplement.toFixed(2);
+    $("#coffeeExtra").textContent=breakfast.coffeeSupplement == null ? "" : "Upgrade to any coffee +€"+breakfast.coffeeSupplement.toFixed(2);
     $("#menu").innerHTML=breakfast.items.map(it=>'<article class="dish"><div class="dish-head"><h2>'+enc(it.name)+'</h2><span class="price">€'+it.prices.one.toFixed(2)+'</span></div><p class="description">'+enc(it.desc.replace(/ Includes a cup of tea\.$/,""))+'</p></article>').join("");
   }else{$("#menu").textContent="Breakfast menu is temporarily unavailable. Please ask our team.";}
   const full=()=>{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().catch(()=>{});};
