@@ -127,7 +127,7 @@
     const cards = [
       [EXTRAS.milks[1].label, "+" + eur(EXTRAS.milks[1].price)],
       ["Almond or Soya Milk", "+" + eur(EXTRAS.milks[2].price)],
-      [EXTRAS.syrup.label, "+" + eur(EXTRAS.syrup.price)]
+      [EXTRAS.syrup.label + " (" + EXTRAS.syrup.flavours.join(", ") + ")", "+" + eur(EXTRAS.syrup.price)]
     ];
     return `
     <section class="section wide reveal" id="extras" data-title="Extras">
@@ -243,10 +243,10 @@
     const it = byId[l.id], bits = [];
     if (l.size) bits.push(l.size === "s" ? "Small" : "Regular");
     if (l.milk && l.milk !== "dairy") bits.push((EXTRAS.milks.find(m => m.id === l.milk) || {}).label);
-    if (l.syrup) bits.push("Syrup");
+    if (l.syrup) bits.push(l.syrup === true ? "Syrup" : l.syrup + " syrup");
     return bits.join(" · ");
   }
-  const keyOf = (id, o) => [id, o.size || "", o.milk || "", o.syrup ? 1 : 0, 0].join("|");
+  const keyOf = (id, o) => [id, o.size || "", o.milk || "", o.syrup === true ? 1 : (o.syrup || 0), 0].join("|");
   // Existing saved orders no longer offer the large upgrade.
   if (list.some(l => l.large)) {
     const updated = [];
@@ -366,8 +366,9 @@
       </div></fieldset>`;
     }
     if (it.syrup) {
-      html += `<fieldset class="opt-group"><legend>Extras</legend><div class="opts">
-        ${it.syrup ? opt("checkbox", "syrup", "1", EXTRAS.syrup.label, "+" + eur(EXTRAS.syrup.price)) : ""}
+      html += `<fieldset class="opt-group"><legend>Flavoured syrup</legend><div class="opts">
+        ${opt("radio", "syrup", "", "No syrup", "", true)}
+        ${EXTRAS.syrup.flavours.map(flavour => opt("radio", "syrup", flavour, flavour, "+" + eur(EXTRAS.syrup.price), false)).join("")}
       </div></fieldset>`;
     }
     form.innerHTML = html;
@@ -378,7 +379,7 @@
     const fd = new FormData(form), o = {};
     if (fd.get("size")) o.size = fd.get("size");
     if (fd.get("milk")) o.milk = fd.get("milk");
-    if (fd.get("syrup")) o.syrup = true;
+    if (fd.get("syrup")) o.syrup = fd.get("syrup");
     return o;
   }
   function syncSheet() {
