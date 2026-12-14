@@ -26,7 +26,8 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .qr img{width:98px;height:98px;background:#fff;border:5px solid #fff;border-radius:10px}
 .intro{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin:26px 60px 22px;flex:none}
 h1{font-family:var(--serif);font-size:78px;line-height:1;margin:0;color:var(--ink);font-weight:700}
-.tea{font-size:28px;color:var(--gold-text);font-weight:600;white-space:nowrap}
+.tea{font-size:28px;color:var(--gold-text);font-weight:600;white-space:nowrap;text-align:right}
+.coffee-extra{display:block;font-size:.94em;margin-top:3px}
 .menu{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:22px;margin:0 60px 28px}
 .dish{background:var(--paper);border:1px solid #ded0c3;border-top:3px solid var(--gold);border-radius:18px;padding:20px 25px;box-shadow:0 8px 26px rgba(60,40,25,.08);min-width:0}
 .dish-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid #e4d5c4;padding-bottom:12px;margin-bottom:13px}
@@ -37,8 +38,8 @@ h2{font-family:var(--serif);font-size:36px;line-height:1.02;margin:0;min-width:0
 .portrait .head{padding:32px 48px}.portrait .badge{width:118px;height:118px}
 .portrait .brand-name{font-size:54px}.portrait .brand-note{font-size:24px}
 .portrait .qr img{width:112px;height:112px}
-.portrait .intro{margin:36px 48px 30px;display:block;text-align:center}
-.portrait h1{font-size:92px}.portrait .tea{display:block;margin-top:14px;font-size:31px;white-space:normal}
+.portrait .intro{margin:20px 48px 20px;display:block;text-align:center}
+.portrait h1{font-size:92px}.portrait .tea{display:block;margin-top:8px;font-size:31px;white-space:normal;text-align:center}
 .portrait .menu{grid-template-columns:1fr;grid-template-rows:repeat(5,minmax(0,1fr));gap:18px;margin:0 48px 28px}
 .portrait .dish{padding:20px 32px}
 .portrait h2{font-size:55px}.portrait .price{font-size:49px}
@@ -59,7 +60,7 @@ html.undark .stage img{filter:invert(1) hue-rotate(180deg)}
   </div>
   <div class="qr"><span>Full menu<br>on your phone</span><img src="qr.png" alt="QR code to Rohat's Cafe menu"></div>
 </header>
-<div class="intro"><h1 id="title">Breakfast Menu</h1><span class="tea">All breakfasts include a cup of tea</span></div>
+<div class="intro"><h1 id="title">Breakfast Menu</h1><div class="tea">All breakfasts include a cup of tea<span class="coffee-extra" id="coffeeExtra"></span></div></div>
 <main class="menu" id="menu" aria-label="Breakfast menu"></main>
 <footer class="foot">Please tell a member of our team about any allergies before ordering.</footer>
 <span class="offline" id="offline" aria-label="Offline"></span>
@@ -81,6 +82,7 @@ html.undark .stage img{filter:invert(1) hue-rotate(180deg)}
   const breakfast=(window.MENU||[]).find(s=>s.id==="breakfast");
   if(breakfast){
     $("#title").textContent=breakfast.title;
+    $("#coffeeExtra").textContent=breakfast.coffeeSupplement == null ? "" : "Upgrade to any coffee +€"+breakfast.coffeeSupplement.toFixed(2);
     $("#menu").innerHTML=breakfast.items.map(it=>'<article class="dish"><div class="dish-head"><h2>'+enc(it.name)+'</h2><span class="price">€'+it.prices.one.toFixed(2)+'</span></div><p class="description">'+enc(it.desc.replace(/ Includes a cup of tea\.$/,""))+'</p></article>').join("");
   }else{$("#menu").textContent="Breakfast menu is temporarily unavailable. Please ask our team.";}
   const full=()=>{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().catch(()=>{});};
