@@ -125,7 +125,6 @@
 
   function extrasHTML() {
     const cards = [
-      [EXTRAS.large.label, "+" + eur(EXTRAS.large.price)],
       [EXTRAS.milks[1].label, "+" + eur(EXTRAS.milks[1].price)],
       ["Almond or Soya Milk", "+" + eur(EXTRAS.milks[2].price)],
       [EXTRAS.syrup.label, "+" + eur(EXTRAS.syrup.price)]
@@ -134,7 +133,7 @@
     <section class="section wide reveal" id="extras" data-title="Extras">
       <div class="section-head"><div><p class="kicker">Make it yours</p><h2>Extras</h2></div></div>
       <div class="extras-grid">${cards.map(([l, p]) => `<div class="extra"><strong>${esc(l)}</strong><span>${p}</span></div>`).join("")}</div>
-      <p class="extras-note">Tap <b style="color:var(--gold)">+</b> on any drink to choose your milk, syrup and size.</p>
+      <p class="extras-note">Tap <b style="color:var(--gold)">+</b> on any drink to choose your milk and syrup.</p>
     </section>`;
   }
 
@@ -231,25 +230,34 @@
   try { list = JSON.parse(localStorage.getItem(STORE)) || []; } catch (_) { list = []; }
   list = list.filter(l => byId[l.id]);
 
-  const hasOptions = it => !!(it.prices.s != null || it.milk || it.syrup || it.large);
+  const hasOptions = it => !!(it.prices.s != null || it.milk || it.syrup);
 
   function lineUnit(l) {
     const it = byId[l.id];
     let p = priceOf(it, l.size);
     if (l.milk) p += (EXTRAS.milks.find(m => m.id === l.milk) || { price: 0 }).price;
     if (l.syrup) p += EXTRAS.syrup.price;
-    if (l.large) p += EXTRAS.large.price;
     return Math.round(p * 100) / 100;
   }
   function lineDesc(l) {
     const it = byId[l.id], bits = [];
     if (l.size) bits.push(l.size === "s" ? "Small" : "Regular");
-    if (l.large) bits.push("Large");
     if (l.milk && l.milk !== "dairy") bits.push((EXTRAS.milks.find(m => m.id === l.milk) || {}).label);
     if (l.syrup) bits.push("Syrup");
     return bits.join(" · ");
   }
-  const keyOf = (id, o) => [id, o.size || "", o.milk || "", o.syrup ? 1 : 0, o.large ? 1 : 0].join("|");
+  const keyOf = (id, o) => [id, o.size || "", o.milk || "", o.syrup ? 1 : 0, 0].join("|");
+  // Existing saved orders no longer offer the large upgrade.
+  if (list.some(l => l.large)) {
+    const updated = [];
+    for (const { large, ...line } of list) {
+      line.key = keyOf(line.id, line);
+      const previous = updated.find(l => l.key === line.key);
+      if (previous) previous.qty += line.qty; else updated.push(line);
+    }
+    list = updated;
+    localStorage.setItem(STORE, JSON.stringify(list));
+  }
 
   function addLine(it, opts, qty) {
     const k = keyOf(it.id, opts);
@@ -357,9 +365,8 @@
         ${EXTRAS.milks.map((m, i) => opt("radio", "milk", m.id, m.label, m.price ? "+" + eur(m.price) : "", i === 0)).join("")}
       </div></fieldset>`;
     }
-    if (it.syrup || it.large) {
+    if (it.syrup) {
       html += `<fieldset class="opt-group"><legend>Extras</legend><div class="opts">
-        ${it.large ? opt("checkbox", "large", "1", EXTRAS.large.label, "+" + eur(EXTRAS.large.price)) : ""}
         ${it.syrup ? opt("checkbox", "syrup", "1", EXTRAS.syrup.label, "+" + eur(EXTRAS.syrup.price)) : ""}
       </div></fieldset>`;
     }
@@ -372,12 +379,6 @@
     if (fd.get("size")) o.size = fd.get("size");
     if (fd.get("milk")) o.milk = fd.get("milk");
     if (fd.get("syrup")) o.syrup = true;
-    if (fd.get("large")) o.large = true;
-    // "Make it large" only goes on top of the Regular cup
-    const lg = form.elements.large;
-    if (lg && o.size === "s") { lg.checked = false; lg.disabled = true; delete o.large; }
-    else if (lg) lg.disabled = false;
-    if (lg) lg.closest(".opt").style.opacity = lg.disabled ? .4 : 1;
     return o;
   }
   function syncSheet() {
