@@ -291,11 +291,9 @@ html.undark .stage img{filter:invert(1) hue-rotate(180deg)}
   }).join("");
 
   /* lists */
-  const hot = M.hot;
-  $("#hot").innerHTML = `<div class="ch"><h2>${esc(hot.title)}</h2><div class="sz"><span>Small<b>8 oz</b></span><span>Regular<b>12 oz</b></span></div></div>
-    <ul class="rows">${hot.items.map(i => `<li><span class="n">${esc(i.name)}</span><span class="dots"></span><span class="p small">${eur(i.prices.s)}</span><span class="p">${eur(i.prices.r)}</span></li>`).join("")}</ul>`;
   const list = (sec, right = "") => `<div class="ch"><h2>${esc(sec.title)}</h2>${right}</div>
     <ul class="rows">${sec.items.map(i => `<li><span class="n">${esc(i.name)}${i.note ? `<small>${esc(i.note)}</small>` : ""}${i.special ? `<span class="star">✦</span>` : ""}</span><span class="dots"></span><span class="p">${eur(i.prices.one)}</span></li>`).join("")}</ul>`;
+  $("#hot").innerHTML = list(M.hot, `<div class="sz"><span style="width:auto">Regular<b>12 oz</b></span></div>`);
   $("#single").innerHTML = list(M.single);
   $("#iced").innerHTML = list(M.iced, `<div class="sz"><span style="width:auto">Regular<b>12 oz</b></span></div>`);
   $("#cold").innerHTML = list(M.cold);
