@@ -212,11 +212,11 @@ html.undark .stage img{filter:invert(1) hue-rotate(180deg)}
 .portrait .foot .tag{padding-left:56px}
 
 /* Breakfast: same signage design, with all dishes visible at once. */
-.cols.breakfast-board{grid-template-columns:minmax(0,1fr);grid-template-rows:146px minmax(0,1fr);gap:18px}
-.breakfast-offer{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px 28px}
-.breakfast-offer h1{font:700 58px/1 var(--serif);color:#f4ebdf;margin:0 0 8px}
-.breakfast-offer .tea-note{color:#f4ebdf;font-size:24px;line-height:1.2}
-.breakfast-offer .coffee-upgrade{font-weight:600;color:var(--gold-hi);font-size:30px;line-height:1.2;margin-top:4px}
+.cols.breakfast-board{grid-template-columns:minmax(0,1fr);grid-template-rows:74px minmax(0,1fr) 82px;gap:12px}
+.breakfast-offer,.breakfast-upgrade{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4px 28px}
+.breakfast-offer h1{font:700 58px/1 var(--serif);color:#f4ebdf;margin:0}
+.breakfast-upgrade .tea-note{color:#f4ebdf;font-size:24px;line-height:1.2}
+.breakfast-upgrade .coffee-upgrade{font-weight:600;color:var(--gold-hi);font-size:30px;line-height:1.2;margin-top:4px}
 .breakfast-card{display:flex;flex-direction:column;min-height:0;padding:16px 30px}
 .breakfast-dishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:12px 46px;flex:1;min-height:0}
 .breakfast-dish{min-width:0;padding:6px 0 12px;border-bottom:1px solid var(--line)}
@@ -225,8 +225,9 @@ html.undark .stage img{filter:invert(1) hue-rotate(180deg)}
 .breakfast-dish .dots{flex:1;min-width:10px;border-bottom:2px dotted rgba(29,22,16,.22);transform:translateY(-6px)}
 .breakfast-dish .price{font:600 36px/1.1 var(--sans);color:var(--gold-text);font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
 .breakfast-dish .desc{font-size:25px;line-height:1.28;color:var(--muted);margin:8px 0 0}
-.portrait .cols.breakfast-board{grid-template-columns:minmax(0,1fr);grid-template-areas:"offer" "breakfast";grid-template-rows:214px minmax(0,1fr);gap:12px}
+.portrait .cols.breakfast-board{grid-template-columns:minmax(0,1fr);grid-template-areas:"offer" "breakfast" "upgrade";grid-template-rows:96px minmax(0,1fr) 118px;gap:10px}
 .portrait .breakfast-offer{grid-area:offer}
+.portrait .breakfast-upgrade{grid-area:upgrade}
 .portrait .breakfast-offer h1{font-size:65px}
 .portrait .breakfast-offer .tea-note{font-size:30px}
 .portrait .breakfast-offer .coffee-upgrade{font-size:36px}
@@ -282,11 +283,13 @@ html.undark .stage img{filter:invert(1) hue-rotate(180deg)}
   <main class="cols breakfast-board" aria-label="Breakfast menu">
     <section class="spot breakfast-offer">
       <h1 id="breakfastTitle">Breakfast Menu</h1>
-      <div class="tea-note">All breakfasts include a cup of tea</div>
-      <div class="coffee-upgrade" id="coffeeUpgrade"></div>
     </section>
     <section class="card breakfast-card">
       <div class="breakfast-dishes" id="breakfastDishes"></div>
+    </section>
+    <section class="spot breakfast-upgrade" aria-label="Breakfast drink offer">
+      <div class="tea-note">All breakfasts include a cup of tea</div>
+      <div class="coffee-upgrade" id="coffeeUpgrade"></div>
     </section>
   </main>
 
