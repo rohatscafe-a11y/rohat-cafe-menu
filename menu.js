@@ -19,11 +19,11 @@ window.CAFE = {
 window.EXTRAS = {
   milks: [
     { id: "dairy",  label: "Whole milk",  price: 0 },
-    { id: "oat",    label: "Oat milk",    price: 0.50 },
-    { id: "almond", label: "Almond milk", price: 0.50 },
-    { id: "soya",   label: "Soya milk",   price: 0.50 }
+    { id: "oat",    label: "Oat milk",    price: 0.60 },
+    { id: "almond", label: "Almond milk", price: 0.60 },
+    { id: "soya",   label: "Soya milk",   price: 0.60 }
   ],
-  syrup: { label: "Flavoured syrup", price: 0.50, flavours: ["Vanilla", "Hazelnut", "Caramel", "Chai"] }
+  syrup: { label: "Flavoured syrup", price: 0.60, flavours: ["Vanilla", "Hazelnut", "Caramel", "Chai"] }
 };
 
 /*
