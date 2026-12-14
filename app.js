@@ -94,7 +94,7 @@
         <div>${sec.kicker ? `<p class="kicker">${esc(sec.kicker)}</p>` : ""}<h2>${esc(sec.title)}</h2></div>
         ${right}
       </div>
-      ${sec.id === "breakfast" && sec.coffeeSupplement != null ? `<p class="extras-note">All breakfasts include a cup of tea.<br><strong>Any coffee +${eur(sec.coffeeSupplement)}</strong></p>` : ""}
+      ${sec.id === "breakfast" && sec.coffeeSupplement != null ? `<p class="extras-note">All breakfasts include a cup of tea.<br><strong>Upgrade to any coffee +${eur(sec.coffeeSupplement)}</strong></p>` : ""}
       <ul class="items">${sec.items.map(itemHTML).join("")}</ul>
     </section>`;
   }
