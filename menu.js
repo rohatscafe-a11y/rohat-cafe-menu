@@ -153,5 +153,56 @@ window.MENU = [
         "desc": "Two eggs cooked with chopped tomatoes and peppers, served with yoghurt and toast. Optional beef chorizo – ask our team for details. Includes a cup of tea."
       }
     ]
+  },
+  {
+    "id": "sandwich",
+    "title": "Sandwich Menu",
+    "items": [
+      {
+        "id": "chickenpesto",
+        "name": "Chicken Pesto",
+        "icon": "croissant",
+        "prices": {
+          "one": 7.95
+        },
+        "desc": "Chicken, pesto, cheese and rocket."
+      },
+      {
+        "id": "chickentikka",
+        "name": "Chicken Tikka",
+        "icon": "croissant",
+        "prices": {
+          "one": 7.95
+        },
+        "desc": "Chicken tikka, cheese and rocket."
+      },
+      {
+        "id": "mozzarellapanini",
+        "name": "Mozzarella Panini",
+        "icon": "croissant",
+        "prices": {
+          "one": 7.95
+        },
+        "desc": "Mozzarella, tomato, pesto sauce and rocket."
+      },
+      {
+        "id": "tunasandwich",
+        "name": "Tuna Sandwich",
+        "icon": "croissant",
+        "prices": {
+          "one": 7.95
+        },
+        "desc": "Tuna, mozzarella and red pesto."
+      },
+      {
+        "id": "hamcheese",
+        "name": "Ham & Cheese",
+        "icon": "croissant",
+        "prices": {
+          "one": 5.95
+        },
+        "desc": "Ham and cheese."
+      }
+    ]
   }
 ];
