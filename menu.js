@@ -48,7 +48,7 @@ window.MENU = [
         desc: "Espresso with steamed milk under a deep cap of velvety foam." },
       { id: "latte", name: "Latte", icon: "mug", prices: { one: 4.50 }, milk: true, syrup: true, large: true,
         desc: "Espresso with silky steamed milk and a light layer of foam." },
-      { id: "mocha", name: "Mocha", icon: "mug", prices: { one: 4.90 }, milk: true, syrup: true, large: true,
+      { id: "mocha", name: "Mocha", icon: "mug", prices: { one: 5.10 }, milk: true, syrup: true, large: true,
         desc: "Espresso, rich chocolate and steamed milk. The best of both." },
       { id: "hotchoc", name: "Hot Chocolate", icon: "mug", prices: { one: 4.90 }, milk: true, syrup: true, large: true,
         desc: "Creamy, rich and comforting. Made for an Irish winter's day." }
