@@ -195,15 +195,6 @@ window.MENU = [
         "desc": "Tuna, mozzarella and red pesto."
       },
       {
-        "id": "hamcheese",
-        "name": "Ham & Cheese",
-        "icon": "croissant",
-        "prices": {
-          "one": 5.95
-        },
-        "desc": "Ham and cheese."
-      },
-      {
         "id": "vegetariansandwich",
         "name": "Vegetarian Sandwich",
         "icon": "croissant",
@@ -229,6 +220,15 @@ window.MENU = [
           "one": 7.95
         },
         "desc": "Avocado, mozzarella, tomato and rocket."
+      },
+      {
+        "id": "hamcheese",
+        "name": "Ham & Cheese",
+        "icon": "croissant",
+        "prices": {
+          "one": 5.95
+        },
+        "desc": "Ham and cheese."
       }
     ]
   }
