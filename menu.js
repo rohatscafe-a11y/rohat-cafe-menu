@@ -67,7 +67,7 @@ window.MENU = [
         desc: "A proper strong cuppa. Just ask if you'd like milk." },
       { id: "herbal", name: "Herbal Tea", icon: "teacup", prices: { one: 3.55 },
         desc: "A gentle infusion. Ask our team for today's selection." },
-      { id: "turkcoffee", name: "Turkish Coffee", icon: "cezve", prices: { one: 3.20 }, special: true,
+      { id: "turkcoffee", name: "Turkish Coffee", icon: "cezve", prices: { one: 3.50 }, special: true,
         desc: "Finely ground coffee brewed slowly in a traditional cezve and served unfiltered, crowned with its own rich foam." },
       { id: "turktea", name: "Turkish Tea", icon: "tulip", prices: { one: 2.00 }, special: true,
         desc: "Brewed strong and served the traditional way, in a tulip-shaped glass." }
