@@ -202,6 +202,33 @@ window.MENU = [
           "one": 5.95
         },
         "desc": "Ham and cheese."
+      },
+      {
+        "id": "vegetariansandwich",
+        "name": "Vegetarian Sandwich",
+        "icon": "croissant",
+        "prices": {
+          "one": 7.95
+        },
+        "desc": "Pesto sauce, grilled aubergines and courgettes, and mozzarella."
+      },
+      {
+        "id": "smokedsalmon",
+        "name": "Smoked Salmon Sandwich",
+        "icon": "croissant",
+        "prices": {
+          "one": 7.95
+        },
+        "desc": "Avocado, cream cheese, cucumber and smoked salmon."
+      },
+      {
+        "id": "avocadosandwich",
+        "name": "Avocado Sandwich",
+        "icon": "croissant",
+        "prices": {
+          "one": 7.95
+        },
+        "desc": "Avocado, mozzarella, tomato and rocket."
       }
     ]
   }
