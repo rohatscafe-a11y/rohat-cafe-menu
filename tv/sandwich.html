@@ -216,23 +216,23 @@ html.undark .stage img{filter:invert(1) hue-rotate(180deg)}
 .sandwich-offer{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4px 28px}
 .sandwich-offer h1{font:700 58px/1 var(--serif);color:#f4ebdf;margin:0}
 .sandwich-card{display:flex;flex-direction:column;min-height:0;padding:16px 30px}
-.sandwich-dishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:12px 46px;flex:1;min-height:0}
-.sandwich-dish{min-width:0;padding:6px 0 12px;border-bottom:1px solid var(--line)}
+.sandwich-dishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(0,1fr);gap:8px 46px;flex:1;min-height:0}
+.sandwich-dish{min-width:0;padding:5px 0 6px;border-bottom:1px solid var(--line)}
 .sandwich-dish .dish-head{display:flex;align-items:baseline;gap:14px}
-.sandwich-dish h2{font:700 40px/1.08 var(--serif);min-width:0;margin:0;color:var(--ink)}
+.sandwich-dish h2{font:700 36px/1.08 var(--serif);min-width:0;margin:0;color:var(--ink)}
 .sandwich-dish .dots{flex:1;min-width:10px;border-bottom:2px dotted rgba(29,22,16,.22);transform:translateY(-6px)}
 .sandwich-dish .price{font:600 36px/1.1 var(--sans);color:var(--gold-text);font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
-.sandwich-dish .desc{font-size:25px;line-height:1.28;color:var(--muted);margin:8px 0 0}
+.sandwich-dish .desc{font-size:24px;line-height:1.28;color:var(--muted);margin:8px 0 0}
 .portrait .cols.sandwich-board{grid-template-columns:minmax(0,1fr);grid-template-areas:"offer" "sandwich";grid-template-rows:120px minmax(0,1fr);gap:10px}
 .portrait .sandwich-offer{grid-area:offer}
 .portrait .sandwich-offer h1{font-size:65px}
 .portrait .sandwich-card{grid-area:sandwich;padding:14px 30px}
-.portrait .sandwich-dishes{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(5,minmax(0,1fr));gap:0}
-.portrait .sandwich-dish{display:flex;flex-direction:column;justify-content:center;padding:10px 0}
+.portrait .sandwich-dishes{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-rows:minmax(0,1fr);gap:0}
+.portrait .sandwich-dish{display:flex;flex-direction:column;justify-content:center;padding:6px 0}
 .portrait .sandwich-dish:last-child{border-bottom:0}
-.portrait .sandwich-dish h2{font-size:56px}
-.portrait .sandwich-dish .price{font-size:48px}
-.portrait .sandwich-dish .desc{font-size:33px;line-height:1.27;margin-top:12px}
+.portrait .sandwich-dish h2{font-size:46px}
+.portrait .sandwich-dish .price{font-size:42px}
+.portrait .sandwich-dish .desc{font-size:29px;line-height:1.24;margin-top:8px}
 
 /* Stationary light QR card, separate from the animated ticker. */
 .cols{bottom:126px}
