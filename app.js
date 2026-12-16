@@ -63,9 +63,9 @@
   function itemHTML(it) {
     const p = priceOf(it);
     return `
-    <li class="item${["breakfast", "sandwich"].includes(it.section) ? " open" : ""}" data-id="${it.id}">
+    <li class="item${["breakfast", "sandwich", "dessert"].includes(it.section) ? " open" : ""}" data-id="${it.id}">
       <div class="item-row">
-        <button class="item-main" type="button" aria-expanded="${["breakfast", "sandwich"].includes(it.section)}">
+        <button class="item-main" type="button" aria-expanded="${["breakfast", "sandwich", "dessert"].includes(it.section)}">
           ${icon(it.icon)}
           <span class="item-name"><strong>${esc(it.name)}</strong>${it.note ? `<small>${esc(it.note)}</small>` : ""}${it.special ? `<small class="star" title="House speciality">✦</small>` : ""}</span>
           <span class="leader" aria-hidden="true"></span>
@@ -89,7 +89,7 @@
       right = `<span class="size-note">${esc(sec.sizeLabel)}</span>`;
     }
     return `
-    <section class="section reveal${["breakfast", "sandwich"].includes(sec.id) ? " wide" : ""}" id="${sec.id}" data-title="${esc(sec.title)}">
+    <section class="section reveal${["breakfast", "sandwich", "dessert"].includes(sec.id) ? " wide" : ""}" id="${sec.id}" data-title="${esc(sec.title)}">
       <div class="section-head">
         <div>${sec.kicker ? `<p class="kicker">${esc(sec.kicker)}</p>` : ""}<h2>${esc(sec.title)}</h2></div>
         ${right}
@@ -153,7 +153,8 @@
   const [hot, single, iced, cold] = MENU;
   const breakfast = MENU.find(sec => sec.id === "breakfast");
   const sandwich = MENU.find(sec => sec.id === "sandwich");
-  main.innerHTML = (breakfast ? sectionHTML(breakfast) : "") + (sandwich ? sectionHTML(sandwich) : "") + sectionHTML(hot) + sectionHTML(single) + specialHTML() + sectionHTML(iced) + sectionHTML(cold) + extrasHTML() + pastryHTML();
+  const dessert = MENU.find(sec => sec.id === "dessert");
+  main.innerHTML = (breakfast ? sectionHTML(breakfast) : "") + (sandwich ? sectionHTML(sandwich) : "") + sectionHTML(hot) + sectionHTML(single) + specialHTML() + sectionHTML(iced) + sectionHTML(cold) + extrasHTML() + (dessert ? sectionHTML(dessert) : "") + pastryHTML();
 
   /* chips */
   const chipTargets = $$(".section", main).map(s => ({ id: s.id, title: s.dataset.title }));

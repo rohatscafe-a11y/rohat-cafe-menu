@@ -231,5 +231,83 @@ window.MENU = [
         "desc": "Ham and cheese."
       }
     ]
+  },
+  {
+    "id": "dessert",
+    "title": "Dessert Menu",
+    "items": [
+      {
+        "id": "sutlac",
+        "name": "Turkish Rice Pudding – Sütlaç",
+        "icon": "croissant",
+        "prices": {
+          "one": 5.95
+        },
+        "desc": "Traditional creamy rice pudding made with milk, rice, sugar and a hint of vanilla."
+      },
+      {
+        "id": "carrotwalnutcake",
+        "name": "Carrot & Walnut Cake",
+        "icon": "croissant",
+        "prices": {
+          "one": 5.95
+        },
+        "desc": "Moist carrot cake made with walnuts and aromatic cinnamon."
+      },
+      {
+        "id": "tiramisu",
+        "name": "Tiramisu",
+        "icon": "croissant",
+        "prices": {
+          "one": 5.95
+        },
+        "desc": "Layers of coffee-soaked ladyfinger biscuits and smooth mascarpone cream, finished with a dusting of cocoa powder."
+      },
+      {
+        "id": "revani",
+        "name": "Revani – Turkish Semolina Cake",
+        "icon": "croissant",
+        "prices": {
+          "one": 5.95
+        },
+        "desc": "Traditional Turkish semolina cake infused with lemon and soaked in a sweet lemon syrup."
+      },
+      {
+        "id": "almondcake",
+        "name": "Almond Cake",
+        "icon": "croissant",
+        "prices": {
+          "one": 5.95
+        },
+        "desc": "A soft and fluffy homemade cake with a hint of lemon, topped with flaked almonds."
+      },
+      {
+        "id": "sansebastian",
+        "name": "San Sebastian Cheesecake",
+        "icon": "croissant",
+        "prices": {
+          "one": 5.95
+        },
+        "desc": "Rich and creamy Basque-style cheesecake with a beautifully caramelised top and a smooth, velvety centre."
+      },
+      {
+        "id": "lemonmuffin",
+        "name": "Lemon Muffin",
+        "icon": "croissant",
+        "prices": {
+          "one": 3.65
+        },
+        "desc": "A soft and moist cake with a refreshing lemon flavour."
+      },
+      {
+        "id": "chocolatemuffin",
+        "name": "Chocolate Muffin",
+        "icon": "croissant",
+        "prices": {
+          "one": 3.65
+        },
+        "desc": "A rich and indulgent chocolate cake with a soft, moist texture."
+      }
+    ]
   }
 ];
