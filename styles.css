@@ -362,3 +362,11 @@ body.locked{overflow:hidden}
 .reviews-quotes footer{font-size:.82rem;color:var(--muted)}
 .reviews-note{margin:14px 0 0;font-size:.78rem}
 @media(min-width:900px){.reviews{padding:0 28px}.reviews-card{padding:40px}}
+
+/* Find us */
+.location{max-width:1120px;margin:0 auto 50px;padding:0 16px}
+.location-card{padding:32px 24px;text-align:center;background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow)}
+.location h2{margin:0;font:600 2.1rem/1.1 var(--serif)}
+.location address{margin:14px 0 20px;font-style:normal;color:var(--muted)}
+.location-map{display:block;width:100%;height:clamp(280px,45vw,420px);border:0;border-radius:12px;margin:0 0 22px;background:var(--paper-2)}
+@media(min-width:900px){.location{padding:0 28px}.location-card{padding:40px}}

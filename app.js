@@ -160,6 +160,7 @@
   const chipTargets = $$(".section", main).map(s => ({ id: s.id, title: s.dataset.title }));
   chipTargets.push({ id: "visit", title: "Visit us" });
   chipTargets.push({ id: "reviews", title: "Google Reviews" });
+  chipTargets.push({ id: "location", title: "Find Us" });
   $("#chipsTrack").innerHTML = chipTargets.map(c => `<a class="chip" href="#${c.id}" data-chip="${c.id}">${esc(c.title)}</a>`).join("");
 
   /* ---------- Size toggle ---------- */
