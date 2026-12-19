@@ -285,6 +285,15 @@ window.MENU = [
         "desc": "Rich and creamy Basque-style cheesecake with a beautifully caramelised top and a smooth, velvety centre."
       },
       {
+        "id": "dubaichocolatedessert",
+        "name": "Dubai Chocolate & Pistachio Dessert",
+        "icon": "croissant",
+        "prices": {
+          "one": 6.95
+        },
+        "desc": "Rich and creamy chocolate pudding layered with crispy kataifi pastry, pistachio cream and tahini, topped with pistachios."
+      },
+      {
         "id": "lemonmuffin",
         "name": "Lemon Muffin",
         "icon": "croissant",
