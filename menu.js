@@ -207,6 +207,15 @@ window.MENU = [
         "desc": "Avocado, mozzarella, tomato and rocket."
       },
       {
+        "id": "halloumitoastie",
+        "name": "Mediterranean Halloumi Toastie",
+        "icon": "croissant",
+        "prices": {
+          "one": 7.95
+        },
+        "desc": "Halloumi, sun-dried tomatoes, basil pesto and fresh rocket."
+      },
+      {
         "id": "hamcheese",
         "name": "Ham & Cheese",
         "icon": "croissant",
