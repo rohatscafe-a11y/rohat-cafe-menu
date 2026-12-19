@@ -189,24 +189,6 @@ window.MENU = [
         "desc": "Mozzarella, tomato, pesto sauce and rocket."
       },
       {
-        "id": "tunasandwich",
-        "name": "Tuna Sandwich",
-        "icon": "croissant",
-        "prices": {
-          "one": 7.95
-        },
-        "desc": "Tuna, mozzarella and red pesto."
-      },
-      {
-        "id": "vegetariansandwich",
-        "name": "Vegetarian Sandwich",
-        "icon": "croissant",
-        "prices": {
-          "one": 7.95
-        },
-        "desc": "Pesto sauce, grilled aubergines and courgettes, and mozzarella."
-      },
-      {
         "id": "smokedsalmon",
         "name": "Smoked Salmon Sandwich",
         "icon": "croissant",
