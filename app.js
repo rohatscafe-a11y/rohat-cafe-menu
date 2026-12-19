@@ -128,6 +128,7 @@
     const cards = [
       [EXTRAS.milks[1].label, "+" + eur(EXTRAS.milks[1].price)],
       ["Almond or Soya Milk", "+" + eur(EXTRAS.milks[2].price)],
+      [EXTRAS.milks[4].label, "+" + eur(EXTRAS.milks[4].price)],
       [EXTRAS.syrup.label + " (" + EXTRAS.syrup.flavours.join(", ") + ")", "+" + eur(EXTRAS.syrup.price)]
     ];
     return `

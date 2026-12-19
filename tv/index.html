@@ -330,7 +330,7 @@ html.undark .stage img{filter:invert(1) hue-rotate(180deg)}
   const X = window.EXTRAS;
   $("#extras").innerHTML = `<div class="ch"><h2>Extras</h2></div><div class="ex">
     <div><span>Oat milk</span><b>+${eur(X.milks[1].price)}</b></div>
-    <div><span>Almond / soya</span><b>+${eur(X.milks[2].price)}</b></div><div><span>${esc(X.syrup.label)}<small class="flavours">${esc(X.syrup.flavours.join(" · "))}</small></span><b>+${eur(X.syrup.price)}</b></div></div>`;
+    <div><span>Almond / soya / coconut</span><b>+${eur(X.milks[2].price)}</b></div><div><span>${esc(X.syrup.label)}<small class="flavours">${esc(X.syrup.flavours.join(" · "))}</small></span><b>+${eur(X.syrup.price)}</b></div></div>`;
 
   /* row highlight walks through the board */
   const rows = [...document.querySelectorAll(".rows li")];
@@ -384,7 +384,7 @@ html.undark .stage img{filter:invert(1) hue-rotate(180deg)}
   /* ticker */
   const msgs = [
     "Fresh pastries in the cabinet <b>every day</b>",
-    `Oat, almond or soya milk <b>+${eur(X.milks[1].price)}</b>`,
+    `Oat, almond, soya or coconut milk <b>+${eur(X.milks[1].price)}</b>`,
     "Try our <b>Turkish coffee</b>, slow-brewed in a cezve",
     "Scan the QR code to see the menu <b>on your phone</b>",
     "Please tell our team about any <b>allergies</b> before you order",
