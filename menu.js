@@ -100,7 +100,9 @@ window.MENU = [
       { id: "water", name: "Still or Sparkling Water", icon: "bottle", prices: { one: 2.50 },
         desc: "Still or sparkling, nicely chilled." },
       { id: "oj", name: "Orange Juice", icon: "juice", prices: { one: 3.50 },
-        desc: "Chilled orange juice." }
+        desc: "Chilled orange juice." },
+      { id: "caprisunorange", name: "Capri-Sun Orange", icon: "juice", prices: { one: 2.00 },
+        desc: "Orange-flavoured Capri-Sun, served chilled." }
     ]
   },
   {
