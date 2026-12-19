@@ -208,7 +208,7 @@ window.MENU = [
       },
       {
         "id": "halloumitoastie",
-        "name": "Mediterranean Halloumi Toastie",
+        "name": "Mediterranean Halloumi",
         "icon": "croissant",
         "prices": {
           "one": 7.95
